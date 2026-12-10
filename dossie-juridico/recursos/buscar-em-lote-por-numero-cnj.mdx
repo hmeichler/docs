@@ -1,0 +1,187 @@
+---
+title: "Buscar em Lote por Número CNJ"
+description: "Consulte até 2.000 processos de uma vez pelo número CNJ."
+---
+
+# 🔎 Buscar em Lote por Número CNJ
+
+Este endpoint consulta **até 2.000 números CNJ** em uma única chamada e devolve todos os registros encontrados para eles. Serve para enriquecer uma lista de processos que você já tem, sem uma chamada por número.
+
+Um mesmo número CNJ pode ter **mais de um registro**: um por grau, por sistema ou por classe processual (por exemplo, o processo principal e um recurso). Todos voltam na resposta.
+
+> Esta busca retorna a **capa** dos processos, **sem movimentações**. Para os movimentos, consulte cada processo por [Número CNJ](./buscar-movimentacoes).
+
+---
+
+## 🔗 Endpoint
+
+```
+POST https://api.predictus.com.br/predictus-api/processos/judiciais/buscarEmLotePorNumeroCNJ
+```
+
+---
+
+## 🧾 Exemplo mínimo
+
+> `numerosProcessoUnico` é o único campo obrigatório. Todos os demais são filtros opcionais.
+
+```json
+{
+  "numerosProcessoUnico": [
+    "00005276219808160185",
+    "30151292320258260000"
+  ]
+}
+```
+
+---
+
+## 🧾 Exemplo completo (com todos os filtros)
+
+```json
+{
+  "numerosProcessoUnico": [
+    "00005276219808160185",
+    "30151292320258260000"
+  ],
+  "grausProcesso": [1, 2],
+  "origensDocumento": [
+    "TRIBUNAL",
+    "CATALOGO",
+    "AGREGADO"
+  ],
+  "limiteResultados": 10000,
+  "tribunais": ["TJ-PR", "TJ-SP"],
+  "valorCausa": {
+    "maiorIgualQue": 1000,
+    "menorIgualQue": 100000
+  },
+  "dataDistribuicao": {
+    "maiorIgualQue": "1970-01-01",
+    "menorIgualQue": "2025-12-31"
+  },
+  "classesProcessuais": [
+    "PROCEDIMENTO COMUM CIVEL",
+    "APELACAO CIVEL"
+  ],
+  "assuntosCNJ": [
+    "INDENIZACAO POR DANO MORAL"
+  ],
+  "statusProcessuais": [
+    "EM TRAMITACAO",
+    "ARQUIVAMENTO DEFINITIVO"
+  ],
+  "ramosDoDireito": [
+    "DIREITO CIVIL"
+  ],
+  "segmentos": [
+    "JUSTICA ESTADUAL"
+  ],
+  "camposRetorno": {
+    "incluir": [
+      "numeroProcessoUnico",
+      "grauProcesso",
+      "sistema",
+      "classeProcessual",
+      "dataDistribuicao",
+      "tribunal",
+      "partes",
+      "valorCausa",
+      "statusPredictus"
+    ]
+  }
+}
+```
+
+---
+
+## 📚 Campos importantes
+
+- `numerosProcessoUnico` (array de strings) — **obrigatório**
+  - De 1 a 2.000 números CNJ
+  - Cada número com exatamente 20 dígitos, sem pontos nem traços
+  - Cada número precisa ter dígito verificador válido
+- `grausProcesso` — lista de inteiros entre 1 e 4:
+  - `1` → 1º Grau (ex: vara cível)
+  - `2` → 2º Grau (tribunais estaduais/regionais)
+  - `3` → Tribunais Superiores (STJ, TST etc.)
+  - `4` → Supremo Tribunal Federal (STF)
+- `origensDocumento` — mesmos valores de [Buscar Parte por CPF](./buscar-parte-por-cpf)
+- `tribunais` — lista de siglas válidas (ex: `TJ-SP`, `TRT-9`, `STF`)
+  - Ver [lista completa de tribunais](../../referencias/tribunais)
+- `valorCausa`, `valorExecucao`, `dataDistribuicao` — faixas (menorQue/menorIgualQue/maiorQue/maiorIgualQue), como em [Buscar Parte por CPF](./buscar-parte-por-cpf)
+- `classesProcessuais`, `assuntosCNJ` — até 65.000 valores cada
+- `statusProcessuais` — veja [valores válidos](../../referencias/status-processuais)
+- `ramosDoDireito` — veja [valores válidos](../../referencias/ramos-direito)
+- `segmentos` — veja [lista completa de segmentos](../../referencias/segmentos)
+- `limiteResultados` — mínimo: 1 / máximo: 10.000 (padrão: 10.000)
+- `paginarApos` — próxima página, depois dos 10.000 primeiros registros. Veja [Paginação](../paginacao)
+- `camposRetorno` — campos da resposta. `numeroProcessoUnico`, `grauProcesso`, `sistema`, `classeProcessual` e `dataDistribuicao` **sempre voltam**, mesmo que não estejam em `incluir` ou estejam em `excluir`: são eles que identificam cada registro.
+
+---
+
+## 📌 Como funcionam os filtros
+
+Os filtros valem para todos os números da lista, com a mesma lógica das demais buscas (**AND entre filtros diferentes, OR dentro de listas**). Um número CNJ cujos registros não atendem aos filtros simplesmente não volta.
+
+---
+
+## ⚠️ Mais de 10.000 registros
+
+2.000 números costumam caber em uma página, mas cada número pode ter vários registros. Se a resposta vier com **10.000 registros**, há mais: peça a próxima página com `paginarApos`, como descrito em [Paginação](../paginacao).
+
+Uma página seguinte pode repetir registros do fim da página anterior. Aqui, o `numeroProcessoUnico` sozinho **não** identifica um registro: descarte os repetidos pela combinação de `numeroProcessoUnico`, `grauProcesso`, `sistema`, `classeProcessual` e `dataDistribuicao`.
+
+---
+
+## 📥 Exemplo de cURL
+
+```bash
+curl -X POST "https://api.predictus.com.br/predictus-api/processos/judiciais/buscarEmLotePorNumeroCNJ" \
+  -H "Authorization: Bearer {accessToken}" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "numerosProcessoUnico": [
+      "00005276219808160185",
+      "30151292320258260000"
+    ]
+  }'
+```
+
+---
+
+## 🧾 Códigos de resposta
+
+| Código | Significado |
+| ------ | ----------- |
+| `200`  | Sucesso — registros encontrados |
+| `204`  | Nenhum dos números CNJ foi encontrado |
+| `400`  | Erro de validação no payload |
+| `401`  | Token inválido ou expirado |
+| `403`  | `RECURSO_NAO_CONTRATADO`: a credencial não tem acesso a esta busca |
+
+---
+
+## 🛡️ Validações aplicadas
+
+- `numerosProcessoUnico`:
+  - Não pode ser vazio
+  - Máximo de 2.000 itens
+  - Cada item com 20 dígitos numéricos e dígito verificador válido
+  - Um único número inválido recusa o lote inteiro com `400`
+- Lista de `statusProcessuais`, `ramosDoDireito`, `segmentos`, `tribunais`:
+  - Todos os valores devem estar na lista de permitidos
+- `limiteResultados`: entre 1 e 10.000
+- `movimentos` **não é suportado** nesta busca: se informado em `camposRetorno.incluir`, é **ignorado silenciosamente** (sem erro) e a resposta não traz movimentações.
+
+---
+
+## 💡 Dica
+
+> Os números que não voltam na resposta não estão na base da Predictus, ou não atendem aos filtros. Esta busca não dispara nova captura nos tribunais.
+
+---
+
+## 🧾 Retorno
+
+Retorna uma lista de objetos do tipo [`processo`](../estrutura), um por registro, com dados estruturados e padronizados pela Predictus. A lista não segue a ordem dos números enviados: use o `numeroProcessoUnico` de cada registro para casá-lo com a sua lista.

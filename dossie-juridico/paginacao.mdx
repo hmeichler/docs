@@ -24,8 +24,11 @@ Cada consulta por parte ou por advogado devolve **até 10.000 processos**. Quand
 | Advogado por CPF | `buscarPorCPFAdvogado` |
 | Advogado por nome | `buscarPorNomeAdvogado` |
 | Advogado por nome exato | `buscarPorNomeExatoAdvogado` |
+| Lote por número CNJ | [`buscarEmLotePorNumeroCNJ`](./recursos/buscar-em-lote-por-numero-cnj) |
 
 Nas demais buscas (por exemplo, [Buscar por Parâmetros](./recursos/buscar-por-parametros)), `paginarApos` é recusado com `400`.
+
+No lote por número CNJ, um número pode ter vários registros: descarte os repetidos pela combinação de campos indicada em [Buscar em Lote por Número CNJ](./recursos/buscar-em-lote-por-numero-cnj), não só pelo `numeroProcessoUnico`.
 
 ---
 

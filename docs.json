@@ -40,6 +40,7 @@
                     "pages": [
                       "dossie-juridico/recursos/buscar-movimentacoes-simplificado",
                       "dossie-juridico/recursos/buscar-movimentacoes",
+                      "dossie-juridico/recursos/buscar-em-lote-por-numero-cnj",
                       "dossie-juridico/recursos/buscar-parte-por-cpf",
                       "dossie-juridico/recursos/buscar-parte-por-cnpj",
                       "dossie-juridico/recursos/buscar-parte-por-raiz-cnpj",
