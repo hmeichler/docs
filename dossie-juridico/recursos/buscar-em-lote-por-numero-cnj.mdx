@@ -115,7 +115,6 @@ POST https://api.predictus.com.br/predictus-api/processos/judiciais/buscarEmLote
 - `ramosDoDireito` — veja [valores válidos](../../referencias/ramos-direito)
 - `segmentos` — veja [lista completa de segmentos](../../referencias/segmentos)
 - `limiteResultados` — mínimo: 1 / máximo: 10.000 (padrão: 10.000)
-- `paginarApos` — próxima página, depois dos 10.000 primeiros registros. Veja [Paginação](../paginacao)
 - `camposRetorno` — campos da resposta. `numeroProcessoUnico`, `grauProcesso`, `sistema`, `classeProcessual` e `dataDistribuicao` **sempre voltam**, mesmo que não estejam em `incluir` ou estejam em `excluir`: são eles que identificam cada registro.
 
 ---
@@ -128,9 +127,7 @@ Os filtros valem para todos os números da lista, com a mesma lógica das demais
 
 ## ⚠️ Mais de 10.000 registros
 
-2.000 números costumam caber em uma página, mas cada número pode ter vários registros. Se a resposta vier com **10.000 registros**, há mais: peça a próxima página com `paginarApos`, como descrito em [Paginação](../paginacao).
-
-Uma página seguinte pode repetir registros do fim da página anterior. Aqui, o `numeroProcessoUnico` sozinho **não** identifica um registro: descarte os repetidos pela combinação de `numeroProcessoUnico`, `grauProcesso`, `sistema`, `classeProcessual` e `dataDistribuicao`.
+Cada resposta traz **até 10.000 registros**, e esta busca não tem paginação. 2.000 números costumam caber com folga, mas cada número pode ter vários registros. Se a resposta vier com **exatamente 10.000 registros**, ela pode ter sido cortada: divida o lote em lotes menores e consulte de novo.
 
 ---
 
@@ -172,6 +169,7 @@ curl -X POST "https://api.predictus.com.br/predictus-api/processos/judiciais/bus
 - Lista de `statusProcessuais`, `ramosDoDireito`, `segmentos`, `tribunais`:
   - Todos os valores devem estar na lista de permitidos
 - `limiteResultados`: entre 1 e 10.000
+- `paginarApos` **não é aceito** nesta busca: recusado com `400` (`PAGINACAO_NAO_SUPORTADA`)
 - `movimentos` **não é suportado** nesta busca: se informado em `camposRetorno.incluir`, é **ignorado silenciosamente** (sem erro) e a resposta não traz movimentações.
 
 ---
