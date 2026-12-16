@@ -23,7 +23,7 @@ Essa operação é feita com **autenticação direta nos portais oficiais dos tr
 
 ## 🔐 Requisitos obrigatórios
 
-- Login e senha do advogado cadastrado no processo **ou** o certificado A1 dele (`.pfx`/`.p12`) e a senha do certificado — certificado em PJe estadual e federal, Eproc e eSAJ ([ver tabela](#sistemas-suportados))
+- Login e senha do advogado cadastrado no processo **ou** o certificado A1 dele (`.pfx`/`.p12`) e a senha do certificado — certificado em PJe estadual e federal, PJe do TSE, Eproc e eSAJ ([ver tabela](#sistemas-suportados))
 - Segundo fator, quando o sistema exige: `tokenMFA` (aplicativo OTP) ou `email` (código por e-mail, só no eSAJ por usuário e senha)
 - Número único do processo (NPU/CNJ)
 
@@ -60,11 +60,12 @@ Cada sistema aceita uma ou duas formas de login. O segundo fator (2FA) depende d
 
 | Sistemas | `usuario` | Usuário e senha | Certificado A1 |
 | -------- | --------- | --------------- | -------------- |
-| **PJe estadual** — `PJE-TJAP`, `PJE-TJBA`, `PJE-TJES`, `PJE-TJMA`, `PJE-TJMG`, `PJE-TJMT`, `PJE-TJPA`, `PJE-TJPE`, `PJE-TJPI`, `PJE-TJRJ`, `PJE-TJRN`, `PJE-TJRO` e o `-2G` de cada um (exceto `PJE-TJRJ`) | CPF | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
+| **PJe estadual** — `PJE-TJAP`, `PJE-TJBA`, `PJE-TJCE`, `PJE-TJDFT`, `PJE-TJES`, `PJE-TJMA`, `PJE-TJMG`, `PJE-TJMT`, `PJE-TJPA`, `PJE-TJPB`, `PJE-TJPI`, `PJE-TJRJ`, `PJE-TJRN`, `PJE-TJRO` e o `-2G` de cada um (exceto `PJE-TJRJ`) | CPF | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
+| **PJe TJPE** — `PJE-TJPE` e `PJE-TJPE-2G` | CPF | ❌ | ✅ com `tokenMFA` |
 | **PJe federal** — `PJE-TRF1`, `PJE-TRF3`, `PJE-TRF5`, `PJE-TRF6` e o `-2G` de cada um | CPF | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
-| **Eproc** — `EPROC-JFES`, `EPROC-JFMG`, `EPROC-JFPR`, `EPROC-JFRS`, `EPROC-JFSC`, `EPROC-TRF2`, `EPROC-TRF4`, `EPROC-TRF6`, `EPROC-TJMRS`, `EPROC-TJRJ`, `EPROC-TJAC`, `EPROC-TJSC`, `EPROC-TJSP`, `EPROC-TJRS`, `EPROC-TJTO` e o `-2G` dos cinco últimos | CPF ou OAB | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
+| **PJe eleitoral** — `PJE-TSE` | CPF | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
+| **Eproc** — `EPROC-CJF`, `EPROC-JFES`, `EPROC-JFMG`, `EPROC-JFPR`, `EPROC-JFRJ`, `EPROC-JFRS`, `EPROC-JFSC`, `EPROC-TRF2`, `EPROC-TRF4`, `EPROC-TRF6`, `EPROC-TJAC`, `EPROC-TJRJ`, `EPROC-STM`, `EPROC-TJMG`, `EPROC-TJMMG`, `EPROC-TJMRS`, `EPROC-TJRS`, `EPROC-TJSC`, `EPROC-TJSP`, `EPROC-TJSP-EF`, `EPROC-TJTO` e o `-2G` dos onze últimos | CPF ou OAB | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
 | **eSAJ** — `ESAJ-TJAC`, `ESAJ-TJAL`, `ESAJ-TJAM`, `ESAJ-TJCE`, `ESAJ-TJMS`, `ESAJ-TJSP`, o `-2G` de cada um e `ESAJ-TJSP-REC` | CPF | ✅ com `email` | ✅ sem 2FA |
-| **PJe trabalhista** — `PJE-TRT1` a `PJE-TRT24`, o `-2G` de cada um e `PJE-TST` | CPF | ✅ sem 2FA | ❌ |
 | **Projudi com 2FA** — `PROJUDI-TJPR`, `PROJUDI-TJRR`, o `-2G` de cada um e `PROJUDI-SEEU` | CPF | ✅ com `tokenMFA` | ❌ |
 | **Projudi sem 2FA** — `PROJUDI-TJBA`, `PROJUDI-TJGO`, `PROJUDI-TJAM` e `PROJUDI-TJAM-2G` | CPF | ✅ sem 2FA | ❌ |
 | **TJSE** — `TJSE` | CPF | ✅ sem 2FA | ❌ |
@@ -81,6 +82,8 @@ Como ler a tabela:
 > - `O tokenMFA é obrigatório para o sistema {sistema}`
 > - `O email é obrigatório para o sistema {sistema}`
 > - `O login por certificado não é aceito para o sistema {sistema}`
+
+> ⚠️ **PJe trabalhista indisponível.** `PJE-TRT1` a `PJE-TRT24`, o `-2G` de cada um e `PJE-TST` estão temporariamente fora: os tribunais passaram a exigir o certificado A1 e a coleta por certificado nesses sistemas ainda está em desenvolvimento. Até lá, a requisição retorna `400` com `Sistema inválido.`
 
 > ⚠️ O `JUSBR` funciona como um _fallback_ — pode retornar processos mais recentes (digitais, pós-2015) de forma unificada, mas **não possui cobertura completa** e costuma ser mais instável.
 
