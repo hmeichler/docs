@@ -64,7 +64,7 @@ Envie **ou** `usuario` + `senha` **ou** `certificado` + `senhaCertificado`. Envi
 | Forma | Campos | Sistemas |
 | ----- | ------ | -------- |
 | Usuário e senha | `usuario` — credencial de login (CPF, OAB ou e-mail, conforme o sistema). `senha` — senha de acesso ao sistema. Nenhum dos dois pode ser vazio | Todos |
-| Certificado A1 | `certificado` — arquivo do certificado A1 (`.pfx` ou `.p12`) em base64, até 64 KB. `senhaCertificado` — senha do certificado. Nenhum dos dois pode ser vazio | `PJE-*` (exceto `PJE-TRT*` e `PJE-TST`), `EPROC-*` e `ESAJ-*` |
+| Certificado A1 | `certificado` — arquivo do certificado A1 (`.pfx` ou `.p12`) em base64, até 64 KB. `senhaCertificado` — senha do certificado. Nenhum dos dois pode ser vazio | `PJE-*` (exceto `PJE-TRT*`, `PJE-TRE*` e `PJE-TST`), `EPROC-*` e `ESAJ-*` |
 
 O certificado é conferido antes de iniciar a captura. Se ele não abrir com a senha informada, não tiver chave privada ou estiver fora da validade, a resposta é `400` e a consulta não é cobrada.
 
