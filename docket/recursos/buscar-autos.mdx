@@ -63,8 +63,8 @@ Envie **ou** `usuario` + `senha` **ou** `certificado` + `senhaCertificado`. Envi
 
 | Forma | Campos | Sistemas |
 | ----- | ------ | -------- |
-| Usuário e senha | `usuario` — credencial de login (CPF, OAB ou e-mail, conforme o sistema). `senha` — senha de acesso ao sistema. Nenhum dos dois pode ser vazio | Todos, exceto `PJE-TJPE` e `PJE-TJPE-2G` |
-| Certificado A1 | `certificado` — arquivo do certificado A1 (`.pfx` ou `.p12`) em base64, até 64 KB. `senhaCertificado` — senha do certificado. Nenhum dos dois pode ser vazio | `PJE-*` (exceto `PJE-TRT*` e `PJE-TST`), `EPROC-*`, `ESAJ-*` e `PROJUDI-SEEU` |
+| Usuário e senha | `usuario` — credencial de login (CPF, OAB ou e-mail, conforme o sistema). `senha` — senha de acesso ao sistema. Nenhum dos dois pode ser vazio | Todos, exceto `PJE-TRT*`, `PJE-TST`, `PJE-TJPE` e `PJE-TJPE-2G` |
+| Certificado A1 | `certificado` — arquivo do certificado A1 (`.pfx` ou `.p12`) em base64, até 64 KB. `senhaCertificado` — senha do certificado. Nenhum dos dois pode ser vazio | `PJE-*`, `EPROC-*`, `ESAJ-*` e `PROJUDI-SEEU` |
 
 O certificado é conferido antes de iniciar a captura. Se ele não abrir com a senha informada, não tiver chave privada ou estiver fora da validade, a resposta é `400` e a consulta não é cobrada.
 
@@ -88,7 +88,7 @@ Nos demais sistemas, enviar `tokenMFA` ou `email` é inofensivo: o robô simples
 
 ## 📎 Campo opcional: `modoAnexos`
 
-Aceito em `PJE-*` (exceto `PJE-TRT*` e `PJE-TST`), `EPROC-*`, `PROJUDI-SEEU`, `PROJUDI-TJAM`, `PROJUDI-TJPR` e `PROJUDI-TJRR`, incluindo o `-2G`. Em outro sistema, retorna `400`.
+Aceito em `PJE-*`, `EPROC-*`, `PROJUDI-SEEU`, `PROJUDI-TJAM`, `PROJUDI-TJPR` e `PROJUDI-TJRR`, incluindo o `-2G`. Em outro sistema, retorna `400`.
 
 | Valor | O que é recuperado |
 | ----- | ------------------ |
