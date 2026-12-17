@@ -23,7 +23,7 @@ Essa operação é feita com **autenticação direta nos portais oficiais dos tr
 
 ## 🔐 Requisitos obrigatórios
 
-- Login e senha do advogado cadastrado no processo **ou** o certificado A1 dele (`.pfx`/`.p12`) e a senha do certificado — certificado em PJe, Eproc, eSAJ e SEEU ([ver tabela](#sistemas-suportados))
+- Login e senha do advogado cadastrado no processo **ou** o certificado A1 dele (`.pfx`/`.p12`) e a senha do certificado — certificado em PJe (exceto o trabalhista), Eproc, eSAJ e SEEU ([ver tabela](#sistemas-suportados))
 - Segundo fator, quando o sistema exige: `tokenMFA` (aplicativo OTP) ou `email` (código por e-mail, só no eSAJ por usuário e senha)
 - Número único do processo (NPU/CNJ)
 
@@ -64,7 +64,6 @@ Cada sistema aceita uma ou duas formas de login. O segundo fator (2FA) depende d
 | **PJe TJPE** — `PJE-TJPE` e `PJE-TJPE-2G` | CPF | ❌ | ✅ com `tokenMFA` |
 | **PJe federal** — `PJE-TRF1`, `PJE-TRF3`, `PJE-TRF5`, `PJE-TRF6` e o `-2G` de cada um | CPF | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
 | **PJe eleitoral** — `PJE-TSE`, `PJE-TREAC`, `PJE-TREAL`, `PJE-TREAM`, `PJE-TREAP`, `PJE-TREBA`, `PJE-TRECE`, `PJE-TREDFT`, `PJE-TREES`, `PJE-TREGO`, `PJE-TREMA`, `PJE-TREMG`, `PJE-TREMS`, `PJE-TREMT`, `PJE-TREPA`, `PJE-TREPB` e `PJE-TREPE` | CPF | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
-| **PJe trabalhista** — `PJE-TRT1` a `PJE-TRT24`, o `-2G` de cada um e `PJE-TST` | — | ❌ | ✅ `tokenMFA` só se a conta usar 2FA |
 | **Eproc** — `EPROC-CJF`, `EPROC-JFES`, `EPROC-JFMG`, `EPROC-JFPR`, `EPROC-JFRJ`, `EPROC-JFRS`, `EPROC-JFSC`, `EPROC-TRF2`, `EPROC-TRF4`, `EPROC-TRF6`, `EPROC-TJAC`, `EPROC-TJRJ`, `EPROC-STM`, `EPROC-TJMG`, `EPROC-TJMMG`, `EPROC-TJMRS`, `EPROC-TJRS`, `EPROC-TJSC`, `EPROC-TJSP`, `EPROC-TJSP-EF`, `EPROC-TJTO` e o `-2G` dos nove últimos | CPF ou OAB | ✅ com `tokenMFA` | ✅ com `tokenMFA` |
 | **eSAJ** — `ESAJ-TJAC`, `ESAJ-TJAL`, `ESAJ-TJAM`, `ESAJ-TJCE`, `ESAJ-TJMS`, `ESAJ-TJSP`, o `-2G` de cada um e `ESAJ-TJSP-REC` | CPF | ✅ com `email` | ✅ sem 2FA |
 | **Projudi com 2FA** — `PROJUDI-TJPR`, `PROJUDI-TJRR` e o `-2G` de cada um | CPF | ✅ com `tokenMFA` | ❌ |
@@ -85,6 +84,8 @@ Como ler a tabela:
 > - `O email é obrigatório para o sistema {sistema}`
 > - `O login por certificado não é aceito para o sistema {sistema}`
 > - `O login por usuario e senha não é aceito para o sistema {sistema}: use certificado e senhaCertificado`
+
+> ⚠️ **PJe trabalhista indisponível.** `PJE-TRT1` a `PJE-TRT24`, o `-2G` de cada um e `PJE-TST` estão temporariamente fora: os tribunais passaram a exigir o certificado A1 e a coleta por certificado nesses sistemas ainda está em desenvolvimento. Até lá, a requisição retorna `400` com `Sistema inválido.`
 
 > ⚠️ O `JUSBR` funciona como um _fallback_ — pode retornar processos mais recentes (digitais, pós-2015) de forma unificada, mas **não possui cobertura completa** e costuma ser mais instável.
 
